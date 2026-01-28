@@ -1,0 +1,32 @@
+# This file defines the code owners for different parts of the codebase
+# Each line is a file pattern followed by one or more owners
+# Order is important - the last matching pattern has the highest precedence
+
+# Default owners for everything in the repo
+* @lead-developer
+
+# Apps
+/apps/web/ @frontend-team
+/apps/admin/ @frontend-team
+/apps/api/ @backend-team
+
+# Packages
+/packages/ui/ @frontend-team
+/packages/utils/ @lead-developer
+/packages/types/ @lead-developer
+
+# Infrastructure
+/infra/ @devops-engineer
+/.github/ @devops-engineer
+
+# Configuration files
+*.json @lead-developer
+*.js @lead-developer
+*.yml @devops-engineer
+*.yaml @devops-engineer
+
+# Documentation
+*.md @lead-developer @product-manager
+
+# Prisma
+/prisma/ @backend-team 

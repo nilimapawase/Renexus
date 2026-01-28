@@ -1,0 +1,6 @@
+@echo off
+cd apps\web
+echo Building the application...
+call yarn build
+echo Starting the application...
+call yarn start -p 3002 

@@ -1,0 +1,9 @@
+@echo off
+echo Testing Next.js development server...
+cd apps\web
+npx next --version
+echo Creating a test page...
+IF NOT EXIST src\pages mkdir src\pages
+echo export default function Home() { return ^<h1^>Hello, Renexus!^</h1^>; } > src\pages\test.js
+echo Running Next.js dev server...
+npx next dev -p 3002 

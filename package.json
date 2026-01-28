@@ -1,0 +1,33 @@
+{
+  "name": "renexus",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "setup.cmd",
+    "build": "build.cmd",
+    "dev": "dev.cmd",
+    "test-dev": "dev-test.cmd",
+    "minimal": "dev-minimal.cmd",
+    "js-only": "js-only.cmd",
+    "lint": "cd ./apps/web && npm run lint",
+    "test": "cd ./apps/web && npm run test",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "start": "start.cmd"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "prettier": "^3.1.0",
+    "turbo": "^1.11.3",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "yarn@4.1.1"
+}

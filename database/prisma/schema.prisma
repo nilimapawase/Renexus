@@ -1,0 +1,109 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                String              @id @default(uuid())
+  name              String
+  email             String              @unique
+  password          String
+  created_at        DateTime            @default(now())
+  updated_at        DateTime            @updatedAt
+  last_login        DateTime?
+  status            String              @default("active")
+  role              String              @default("user")
+  profile_image     String?
+  login_history     LoginHistory[]
+  activity_logs     UserActivityLog[]
+  projects          Project[]
+  tasks             Task[]
+  assigned_tasks    Task[]              @relation("AssignedTasks")
+}
+
+model LoginHistory {
+  id            String    @id @default(uuid())
+  user          User      @relation(fields: [user_id], references: [id])
+  user_id       String
+  login_time    DateTime  @default(now())
+  logout_time   DateTime?
+  ip_address    String?
+  device_info   String?
+  success       Boolean   @default(true)
+  failure_reason String?
+}
+
+model UserActivityLog {
+  id            String    @id @default(uuid())
+  user          User      @relation(fields: [user_id], references: [id])
+  user_id       String
+  activity_type String
+  timestamp     DateTime  @default(now())
+  ip_address    String?
+  device_info   String?
+  details       String?
+}
+
+model Project {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  start_date    DateTime
+  end_date      DateTime?
+  status        String    @default("active")
+  owner         User      @relation(fields: [owner_id], references: [id])
+  owner_id      String
+  tasks         Task[]
+  sprints       Sprint[]
+}
+
+model Sprint {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  start_date    DateTime
+  end_date      DateTime
+  status        String    @default("planned") // planned, active, completed
+  project       Project   @relation(fields: [project_id], references: [id])
+  project_id    String
+  tasks         Task[]
+}
+
+model Task {
+  id            String    @id @default(uuid())
+  title         String
+  description   String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  status        String    @default("todo") // todo, in_progress, review, done
+  priority      String    @default("medium") // low, medium, high, urgent
+  due_date      DateTime?
+  estimate      Float?    // Estimated hours
+  actual_time   Float?    // Actual hours spent
+  project       Project   @relation(fields: [project_id], references: [id])
+  project_id    String
+  creator       User      @relation(fields: [creator_id], references: [id])
+  creator_id    String
+  assignees     User[]    @relation("AssignedTasks")
+  sprint        Sprint?   @relation(fields: [sprint_id], references: [id])
+  sprint_id     String?
+  ai_suggestions TaskAISuggestion[]
+}
+
+model TaskAISuggestion {
+  id              String    @id @default(uuid())
+  task            Task      @relation(fields: [task_id], references: [id])
+  task_id         String
+  suggestion_type String    // title_suggestion, time_estimate, risk_assessment, etc.
+  content         String
+  created_at      DateTime  @default(now())
+  applied         Boolean   @default(false)
+} 
